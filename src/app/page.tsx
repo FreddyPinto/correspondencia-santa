@@ -397,60 +397,75 @@ export default function Home() {
                     </p>
                   </div>
                 ) : postalActiva ? (
-                  <article className="borde-postal rounded-2xl p-2 shadow-sm">
-                    <div className="rounded-xl bg-[#FFFDF9] p-5 sm:p-7">
-                      {/* Cabecera de la postal */}
-                      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-dashed border-[#D4C3AE] pb-4 mb-5">
-                        <div>
-                          <p className="text-xs font-bold uppercase tracking-widest text-[#144D35]">
-                            Correo Aéreo Oficial · Polo Norte
+                  <div className="borde-postal-sombra">
+                    <article className="borde-postal p-4 sm:p-5">
+                      <div className="border-2 border-[#C8A878]/65 bg-[#FFFDF9] p-5 sm:p-7">
+                        {/* Cabecera de la postal */}
+                        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-dashed border-[#D4C3AE] pb-4 mb-5">
+                          <div>
+                            <p className="text-xs font-bold uppercase tracking-widest text-[#144D35]">
+                              Correo Aéreo Oficial · Polo Norte
+                            </p>
+                            <p className="mt-1 text-xs text-[#6B5E52]">
+                              {postalActiva.respuesta.fechaPoloNorte}
+                            </p>
+                          </div>
+
+                          {/* Matasellos y sello postal perforado */}
+                          <div className="flex items-center gap-2">
+                            <div
+                              aria-hidden="true"
+                              className="hidden sm:flex h-12 w-12 flex-col items-center justify-center rounded-full border border-dashed border-[#8C7E70]/70 text-[7px] font-bold uppercase tracking-wider text-[#6B5E52] -rotate-12 select-none"
+                            >
+                              <span>Polo Norte</span>
+                              <span className="text-[9px] text-[#9E1B24]">★</span>
+                              <span>24 Dic</span>
+                            </div>
+
+                            <div className="sello-estampilla bg-[#9E1B24] p-1.5 rotate-2 shadow-xs">
+                              <div className="flex flex-col items-center justify-center border border-[#FDF6EB]/70 bg-[#FDF6EB] px-2.5 py-1.5 text-center">
+                                <span className="text-base leading-none" aria-hidden="true">
+                                  🎅
+                                </span>
+                                <span className="mt-1 text-[9px] font-bold uppercase tracking-wider text-[#9E1B24]">
+                                  Polo Norte
+                                </span>
+                                <span className="text-[8px] font-semibold uppercase tracking-wide text-[#144D35]">
+                                  Certificado
+                                </span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Mensaje manuscrito de Santa */}
+                        <div className="space-y-4 text-[#2B211B]">
+                          <p className="font-hand text-2xl sm:text-[28px] font-bold leading-snug text-[#9E1B24]">
+                            {postalActiva.respuesta.saludo}
                           </p>
-                          <p className="mt-1 text-xs text-[#6B5E52]">
-                            {postalActiva.respuesta.fechaPoloNorte}
+                          <p className="font-hand text-[22px] sm:text-2xl leading-[1.45] text-[#2B211B]">
+                            {postalActiva.respuesta.cuerpo}
+                          </p>
+                          <p className="font-hand text-[22px] sm:text-2xl leading-[1.45] text-[#2B211B]">
+                            {postalActiva.respuesta.despedida}
+                          </p>
+                          <p className="pt-2 font-hand text-2xl sm:text-[30px] font-bold tracking-wide text-[#144D35]">
+                            {postalActiva.respuesta.firma}
                           </p>
                         </div>
 
-                        {/* Sello postal */}
-                        <div className="flex flex-col items-center justify-center rounded-lg border-2 border-[#9E1B24] bg-[#FDF6EB] px-3 py-2 text-center rotate-2 shadow-xs">
-                          <span className="text-lg leading-none" aria-hidden="true">
-                            🎅
-                          </span>
-                          <span className="mt-1 text-[10px] font-bold uppercase tracking-wider text-[#9E1B24]">
-                            Polo Norte
-                          </span>
-                          <span className="text-[9px] font-semibold text-[#144D35]">
-                            Certificado
-                          </span>
+                        {/* Referencia a la carta enviada */}
+                        <div className="mt-6 rounded-lg border border-[#E8DEC8] bg-[#FAF3E8] p-4">
+                          <p className="text-xs font-semibold uppercase tracking-wider text-[#6B5E52] mb-1">
+                            Tu carta recibida ({postalActiva.nombre} · {postalActiva.ciudad})
+                          </p>
+                          <p className="text-sm italic text-[#3D332B] leading-relaxed">
+                            “{postalActiva.carta}”
+                          </p>
                         </div>
                       </div>
-
-                      {/* Mensaje de Santa */}
-                      <div className="space-y-4 text-[#1F1A17]">
-                        <p className="font-serif text-lg sm:text-xl font-bold text-[#9E1B24]">
-                          {postalActiva.respuesta.saludo}
-                        </p>
-                        <p className="text-base leading-relaxed text-[#29221D]">
-                          {postalActiva.respuesta.cuerpo}
-                        </p>
-                        <p className="text-base leading-relaxed text-[#29221D]">
-                          {postalActiva.respuesta.despedida}
-                        </p>
-                        <p className="pt-2 font-serif text-lg font-bold text-[#144D35]">
-                          {postalActiva.respuesta.firma}
-                        </p>
-                      </div>
-
-                      {/* Referencia a la carta enviada */}
-                      <div className="mt-6 rounded-xl border border-[#E8DEC8] bg-[#FAF3E8] p-4">
-                        <p className="text-xs font-semibold uppercase tracking-wider text-[#6B5E52] mb-1">
-                          Tu carta recibida ({postalActiva.nombre} · {postalActiva.ciudad})
-                        </p>
-                        <p className="text-sm italic text-[#3D332B] leading-relaxed">
-                          “{postalActiva.carta}”
-                        </p>
-                      </div>
-                    </div>
-                  </article>
+                    </article>
+                  </div>
                 ) : (
                   <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[#D4C3AE] bg-[#FAF6EE] py-14 px-6 text-center">
                     <div className="mb-3 text-4xl" aria-hidden="true">

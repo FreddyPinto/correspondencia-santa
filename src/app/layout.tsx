@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
+import { Caveat, Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import { NieveFondo } from "@/components/NieveFondo";
 import "./globals.css";
 
@@ -15,6 +15,12 @@ const fraunces = Fraunces({
   weight: ["600", "700"],
 });
 
+const caveat = Caveat({
+  variable: "--font-hand",
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+});
+
 export const metadata: Metadata = {
   title: "La Correspondencia de Santa | Buzón del Polo Norte",
   description:
@@ -25,7 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es"
-      className={`${plusJakarta.variable} ${fraunces.variable} h-full antialiased`}
+      className={`${plusJakarta.variable} ${fraunces.variable} ${caveat.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-[#FAF3E8] text-[#1F1A17]">
         <NieveFondo />

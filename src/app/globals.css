@@ -3,6 +3,7 @@
 @theme inline {
   --font-sans: var(--font-sans);
   --font-serif: var(--font-serif);
+  --font-hand: var(--font-hand);
 }
 
 :root {
@@ -24,18 +25,50 @@ body {
   font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
 }
 
+.borde-postal-sombra {
+  filter: drop-shadow(0 6px 14px rgba(31, 26, 23, 0.12))
+    drop-shadow(0 1px 3px rgba(31, 26, 23, 0.08));
+}
+
 .borde-postal {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    #9e1b24 0px,
-    #9e1b24 12px,
-    #fffdf9 12px,
-    #fffdf9 22px,
-    #144d35 22px,
-    #144d35 34px,
-    #fffdf9 34px,
-    #fffdf9 44px
-  );
+  background-color: #f6ebd8;
+  background-image:
+    radial-gradient(circle at 0 0, rgba(158, 27, 36, 0.04) 0%, transparent 55%),
+    radial-gradient(circle at 100% 100%, rgba(20, 77, 53, 0.04) 0%, transparent 55%);
+  mask-image:
+    radial-gradient(circle at 9px 0, transparent 5px, #000 5.5px),
+    radial-gradient(circle at 9px 100%, transparent 5px, #000 5.5px),
+    radial-gradient(circle at 0 9px, transparent 5px, #000 5.5px),
+    radial-gradient(circle at 100% 9px, transparent 5px, #000 5.5px);
+  mask-size:
+    18px 100%,
+    18px 100%,
+    100% 18px,
+    100% 18px;
+  mask-position:
+    0 0,
+    0 0,
+    0 0,
+    0 0;
+  mask-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+  mask-composite: intersect;
+  -webkit-mask-composite: source-in;
+}
+
+.sello-estampilla {
+  mask-image:
+    radial-gradient(circle at 5px 0, transparent 2.5px, #000 3px),
+    radial-gradient(circle at 5px 100%, transparent 2.5px, #000 3px),
+    radial-gradient(circle at 0 5px, transparent 2.5px, #000 3px),
+    radial-gradient(circle at 100% 5px, transparent 2.5px, #000 3px);
+  mask-size:
+    10px 100%,
+    10px 100%,
+    100% 10px,
+    100% 10px;
+  mask-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+  mask-composite: intersect;
+  -webkit-mask-composite: source-in;
 }
 
 .nieve-fondo {
