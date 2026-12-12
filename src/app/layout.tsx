@@ -33,7 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="es"
       className={`${plusJakarta.variable} ${fraunces.variable} ${caveat.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#FAF3E8] text-[#1F1A17]">
+      <body className="min-h-full flex flex-col bg-[#EFE2C8] text-[#1F1712]">
         <NieveFondo />
         {children}
       </body>

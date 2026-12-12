@@ -151,27 +151,27 @@ export default function Home() {
   return (
     <div className="relative z-10 flex-1 flex flex-col">
       {/* Encabezado festivo */}
-      <header className="border-b border-[#E5D5C0] bg-[#FFFDF9]/90 backdrop-blur-sm">
+      <header className="border-b border-[#B88A36]/45 bg-[#FAF2E1]/90 backdrop-blur-sm">
         <div className="mx-auto max-w-6xl px-4 py-5 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div className="flex items-center gap-3">
             <div
               aria-hidden="true"
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#9E1B24] text-white shadow-sm text-xl"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#D4AF37]/60 bg-[#7B1620] text-[#FAF2E1] shadow-sm text-xl"
             >
               ✉️
             </div>
             <div>
-              <h1 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-[#7F1D1D]">
+              <h1 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-[#6E131C]">
                 La Correspondencia de Santa
               </h1>
-              <p className="text-sm text-[#574C43]">
+              <p className="text-sm text-[#4D3E32]">
                 Oficina Postal del Polo Norte · Servicio Expreso de Renos y Elfos
               </p>
             </div>
           </div>
 
-          <div className="inline-flex items-center gap-2 self-start sm:self-auto rounded-full border border-[#D4B996] bg-[#FDF6EB] px-3.5 py-1.5 text-xs font-semibold text-[#144D35]">
-            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#15803D]" />
+          <div className="inline-flex items-center gap-2 self-start sm:self-auto rounded-full border border-[#B88A36]/70 bg-[#F3E4C8] px-3.5 py-1.5 text-xs font-semibold text-[#123D2B]">
+            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#1B573D]" />
             Buzón abierto esta temporada
           </div>
         </div>
@@ -183,19 +183,19 @@ export default function Home() {
           {/* Panel Izquierdo: Formulario */}
           <section
             aria-labelledby="titulo-formulario"
-            className="lg:col-span-5 rounded-2xl border border-[#E5D5C0] bg-[#FFFDF9] p-5 sm:p-7 shadow-sm"
+            className="lg:col-span-5 rounded-2xl border border-[#C8A45D]/70 bg-[#FAF2E1] p-5 sm:p-7 shadow-sm"
           >
             <div className="mb-5">
-              <span className="inline-block text-xs font-semibold uppercase tracking-wider text-[#144D35] bg-[#E8F3EC] px-2.5 py-1 rounded-md mb-2">
+              <span className="inline-block text-xs font-semibold uppercase tracking-wider text-[#123D2B] border border-[#123D2B]/20 bg-[#E2ECE4] px-2.5 py-1 rounded-md mb-2">
                 Paso 1 · Escribe tu mensaje
               </span>
               <h2
                 id="titulo-formulario"
-                className="font-serif text-xl sm:text-2xl font-bold text-[#1F1A17]"
+                className="font-serif text-xl sm:text-2xl font-bold text-[#1F1712]"
               >
                 Tu carta para Santa
               </h2>
-              <p className="mt-1 text-sm text-[#574C43]">
+              <p className="mt-1 text-sm text-[#4D3E32]">
                 Cuéntale a Santa quién eres, desde qué ciudad escribes y qué deseas esta Navidad.
               </p>
             </div>
@@ -204,7 +204,7 @@ export default function Home() {
               <div>
                 <label
                   htmlFor="nombre"
-                  className="block text-sm font-semibold text-[#1F1A17] mb-1.5"
+                  className="block text-sm font-semibold text-[#1F1712] mb-1.5"
                 >
                   Tu nombre
                 </label>
@@ -220,14 +220,14 @@ export default function Home() {
                     if (errorFormulario) setErrorFormulario(null);
                   }}
                   placeholder="Ej. Sofía Martínez"
-                  className="w-full rounded-xl border border-[#D4C3AE] bg-white px-3.5 py-2.5 text-base text-[#1F1A17] placeholder:text-[#8C7E70] focus:border-[#9E1B24] focus:outline-none focus:ring-2 focus:ring-[#9E1B24]/20"
+                  className="w-full rounded-xl border border-[#C4A676] bg-[#FFFBF2] px-3.5 py-2.5 text-base text-[#1F1712] placeholder:text-[#73604E] focus:border-[#7B1620] focus:outline-none focus:ring-2 focus:ring-[#B88A36]/35"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="ciudad"
-                  className="block text-sm font-semibold text-[#1F1A17] mb-1.5"
+                  className="block text-sm font-semibold text-[#1F1712] mb-1.5"
                 >
                   Tu ciudad
                 </label>
@@ -243,7 +243,7 @@ export default function Home() {
                     if (errorFormulario) setErrorFormulario(null);
                   }}
                   placeholder="Ej. Monterrey"
-                  className="w-full rounded-xl border border-[#D4C3AE] bg-white px-3.5 py-2.5 text-base text-[#1F1A17] placeholder:text-[#8C7E70] focus:border-[#9E1B24] focus:outline-none focus:ring-2 focus:ring-[#9E1B24]/20"
+                  className="w-full rounded-xl border border-[#C4A676] bg-[#FFFBF2] px-3.5 py-2.5 text-base text-[#1F1712] placeholder:text-[#73604E] focus:border-[#7B1620] focus:outline-none focus:ring-2 focus:ring-[#B88A36]/35"
                 />
               </div>
 
@@ -251,15 +251,15 @@ export default function Home() {
                 <div className="flex items-center justify-between mb-1.5">
                   <label
                     htmlFor="carta"
-                    className="block text-sm font-semibold text-[#1F1A17]"
+                    className="block text-sm font-semibold text-[#1F1712]"
                   >
                     Tu carta para Santa
                   </label>
                   <span
                     className={`text-xs font-medium ${
                       caracteresRestantes <= 40
-                        ? "text-[#9E1B24] font-semibold"
-                        : "text-[#6B5E52]"
+                        ? "text-[#7B1620] font-semibold"
+                        : "text-[#5C4B3B]"
                     }`}
                   >
                     {carta.length} / {MAX_CARACTERES}
@@ -277,13 +277,13 @@ export default function Home() {
                     if (errorFormulario) setErrorFormulario(null);
                   }}
                   placeholder="Querido Santa, este año..."
-                  className="w-full resize-y rounded-xl border border-[#D4C3AE] bg-white px-3.5 py-2.5 text-base leading-relaxed text-[#1F1A17] placeholder:text-[#8C7E70] focus:border-[#9E1B24] focus:outline-none focus:ring-2 focus:ring-[#9E1B24]/20"
+                  className="w-full resize-y rounded-xl border border-[#C4A676] bg-[#FFFBF2] px-3.5 py-2.5 text-base leading-relaxed text-[#1F1712] placeholder:text-[#73604E] focus:border-[#7B1620] focus:outline-none focus:ring-2 focus:ring-[#B88A36]/35"
                 />
               </div>
 
               {/* Chips de sugerencias rápidas */}
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-[#574C43] mb-2">
+                <p className="text-xs font-semibold uppercase tracking-wide text-[#7A5608] mb-2">
                   Sugerencias rápidas
                 </p>
                 <div className="flex flex-wrap gap-2">
@@ -292,7 +292,7 @@ export default function Home() {
                       key={idx}
                       type="button"
                       onClick={() => aplicarSugerencia(sugerencia)}
-                      className="text-left rounded-full border border-[#DECBB3] bg-[#FAF3E8] px-3 py-1.5 text-xs font-medium text-[#3D332B] transition-colors hover:border-[#9E1B24]/50 hover:bg-[#F5E6D3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E1B24]"
+                      className="text-left rounded-full border border-[#C8A45D]/75 bg-[#F3E4C8] px-3 py-1.5 text-xs font-medium text-[#2C221A] transition-colors hover:border-[#7B1620]/60 hover:bg-[#EAD4AE] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7B1620]"
                     >
                       + {sugerencia.length > 44 ? `${sugerencia.slice(0, 44)}…` : sugerencia}
                     </button>
@@ -303,7 +303,7 @@ export default function Home() {
               {errorFormulario && (
                 <div
                   role="alert"
-                  className="rounded-xl border border-[#FCA5A5] bg-[#FEF2F2] px-4 py-3 text-sm font-medium text-[#991B1B]"
+                  className="rounded-xl border border-[#B91C1C]/40 bg-[#FDF0F0] px-4 py-3 text-sm font-medium text-[#7B1620]"
                 >
                   {errorFormulario}
                 </div>
@@ -312,7 +312,7 @@ export default function Home() {
               <button
                 type="submit"
                 disabled={enviando}
-                className="w-full flex items-center justify-center gap-2 rounded-xl bg-[#9E1B24] px-5 py-3.5 text-base font-semibold text-white shadow-sm transition-colors hover:bg-[#7F151D] disabled:cursor-not-allowed disabled:opacity-65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E1B24] focus-visible:ring-offset-2"
+                className="w-full flex items-center justify-center gap-2 rounded-xl border border-[#B88A36]/60 bg-[#7B1620] px-5 py-3.5 text-base font-semibold text-[#FFFBF2] shadow-sm transition-colors hover:bg-[#5E1018] disabled:cursor-not-allowed disabled:opacity-65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B88A36] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF2E1]"
               >
                 <span aria-hidden="true">🛷</span>
                 <span>
@@ -325,19 +325,19 @@ export default function Home() {
           {/* Panel Derecho: Buzón Postal Navideño */}
           <section
             aria-labelledby="titulo-buzon"
-            className="lg:col-span-7 rounded-2xl border border-[#E5D5C0] bg-[#FFFDF9] shadow-sm overflow-hidden"
+            className="lg:col-span-7 rounded-2xl border border-[#C8A45D]/70 bg-[#FAF2E1] shadow-sm overflow-hidden"
           >
             {/* Cabecera del buzón y pestañas */}
-            <div className="border-b border-[#E5D5C0] bg-[#F7EFE2] px-5 pt-5 pb-0 sm:px-7">
+            <div className="border-b border-[#C8A45D]/50 bg-[#F3E4C8] px-5 pt-5 pb-0 sm:px-7">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
                 <div>
                   <h2
                     id="titulo-buzon"
-                    className="font-serif text-xl sm:text-2xl font-bold text-[#144D35]"
+                    className="font-serif text-xl sm:text-2xl font-bold text-[#123D2B]"
                   >
                     Buzón Postal Navideño
                   </h2>
-                  <p className="text-xs sm:text-sm text-[#574C43]">
+                  <p className="text-xs sm:text-sm text-[#4D3E32]">
                     Revisa la respuesta de Santa y las cartas enviadas recientemente.
                   </p>
                 </div>
@@ -349,10 +349,10 @@ export default function Home() {
                   type="button"
                   aria-selected={pestanaActiva === "postal"}
                   onClick={() => setPestanaActiva("postal")}
-                  className={`rounded-t-xl px-4 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#144D35] ${
+                  className={`rounded-t-xl px-4 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#123D2B] ${
                     pestanaActiva === "postal"
-                      ? "bg-[#FFFDF9] text-[#9E1B24] border-t border-x border-[#E5D5C0] -mb-px"
-                      : "text-[#574C43] hover:text-[#1F1A17] hover:bg-[#EFE3D0]"
+                      ? "bg-[#FAF2E1] text-[#7B1620] border-t border-x border-[#C8A45D]/70 -mb-px"
+                      : "text-[#4D3E32] hover:text-[#1F1712] hover:bg-[#EAD7B4]"
                   }`}
                 >
                   Postal de Santa
@@ -363,14 +363,14 @@ export default function Home() {
                   type="button"
                   aria-selected={pestanaActiva === "recientes"}
                   onClick={() => setPestanaActiva("recientes")}
-                  className={`inline-flex items-center gap-2 rounded-t-xl px-4 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#144D35] ${
+                  className={`inline-flex items-center gap-2 rounded-t-xl px-4 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#123D2B] ${
                     pestanaActiva === "recientes"
-                      ? "bg-[#FFFDF9] text-[#144D35] border-t border-x border-[#E5D5C0] -mb-px"
-                      : "text-[#574C43] hover:text-[#1F1A17] hover:bg-[#EFE3D0]"
+                      ? "bg-[#FAF2E1] text-[#123D2B] border-t border-x border-[#C8A45D]/70 -mb-px"
+                      : "text-[#4D3E32] hover:text-[#1F1712] hover:bg-[#EAD7B4]"
                   }`}
                 >
                   <span>Cartas recientes</span>
-                  <span className="rounded-full bg-[#144D35]/10 px-2 py-0.5 text-xs font-bold text-[#144D35]">
+                  <span className="rounded-full bg-[#123D2B]/12 px-2 py-0.5 text-xs font-bold text-[#123D2B]">
                     {cartasRecientes.length}
                   </span>
                 </button>
@@ -386,27 +386,27 @@ export default function Home() {
                     aria-live="polite"
                     className="flex flex-col items-center justify-center py-14 px-4 text-center"
                   >
-                    <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#FDF2F2] border border-[#FECACA] text-3xl animate-bounce">
+                    <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#F5E6D6] border border-[#B88A36]/70 text-3xl animate-bounce">
                       🧝
                     </div>
-                    <p className="font-serif text-xl font-bold text-[#9E1B24]">
+                    <p className="font-serif text-xl font-bold text-[#7B1620]">
                       Los elfos están entregando tu carta...
                     </p>
-                    <p className="mt-2 max-w-sm text-sm text-[#574C43]">
+                    <p className="mt-2 max-w-sm text-sm text-[#4D3E32]">
                       Rodolfo está preparando el camino y Santa ya busca su pluma dorada para responderte.
                     </p>
                   </div>
                 ) : postalActiva ? (
                   <div className="borde-postal-sombra">
                     <article className="borde-postal p-4 sm:p-5">
-                      <div className="border-2 border-[#C8A878]/65 bg-[#FFFDF9] p-5 sm:p-7">
+                      <div className="border-2 border-[#B88A36]/75 bg-[#FFFBF2] p-5 sm:p-7">
                         {/* Cabecera de la postal */}
-                        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-dashed border-[#D4C3AE] pb-4 mb-5">
+                        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-dashed border-[#C4A676] pb-4 mb-5">
                           <div>
-                            <p className="text-xs font-bold uppercase tracking-widest text-[#144D35]">
+                            <p className="text-xs font-bold uppercase tracking-widest text-[#123D2B]">
                               Correo Aéreo Oficial · Polo Norte
                             </p>
-                            <p className="mt-1 text-xs text-[#6B5E52]">
+                            <p className="mt-1 text-xs font-medium text-[#7A5608]">
                               {postalActiva.respuesta.fechaPoloNorte}
                             </p>
                           </div>
@@ -415,22 +415,22 @@ export default function Home() {
                           <div className="flex items-center gap-2">
                             <div
                               aria-hidden="true"
-                              className="hidden sm:flex h-12 w-12 flex-col items-center justify-center rounded-full border border-dashed border-[#8C7E70]/70 text-[7px] font-bold uppercase tracking-wider text-[#6B5E52] -rotate-12 select-none"
+                              className="hidden sm:flex h-12 w-12 flex-col items-center justify-center rounded-full border border-dashed border-[#7A5608]/70 text-[7px] font-bold uppercase tracking-wider text-[#5C4B3B] -rotate-12 select-none"
                             >
                               <span>Polo Norte</span>
-                              <span className="text-[9px] text-[#9E1B24]">★</span>
+                              <span className="text-[9px] text-[#7B1620]">★</span>
                               <span>24 Dic</span>
                             </div>
 
-                            <div className="sello-estampilla bg-[#9E1B24] p-1.5 rotate-2 shadow-xs">
-                              <div className="flex flex-col items-center justify-center border border-[#FDF6EB]/70 bg-[#FDF6EB] px-2.5 py-1.5 text-center">
+                            <div className="sello-estampilla bg-[#7B1620] p-1.5 rotate-2 shadow-xs">
+                              <div className="flex flex-col items-center justify-center border border-[#B88A36]/80 bg-[#FAF2E1] px-2.5 py-1.5 text-center">
                                 <span className="text-base leading-none" aria-hidden="true">
                                   🎅
                                 </span>
-                                <span className="mt-1 text-[9px] font-bold uppercase tracking-wider text-[#9E1B24]">
+                                <span className="mt-1 text-[9px] font-bold uppercase tracking-wider text-[#7B1620]">
                                   Polo Norte
                                 </span>
-                                <span className="text-[8px] font-semibold uppercase tracking-wide text-[#144D35]">
+                                <span className="text-[8px] font-semibold uppercase tracking-wide text-[#123D2B]">
                                   Certificado
                                 </span>
                               </div>
@@ -439,27 +439,27 @@ export default function Home() {
                         </div>
 
                         {/* Mensaje manuscrito de Santa */}
-                        <div className="space-y-4 text-[#2B211B]">
-                          <p className="font-hand text-2xl sm:text-[28px] font-bold leading-snug text-[#9E1B24]">
+                        <div className="space-y-4 text-[#1F1712]">
+                          <p className="font-hand text-2xl sm:text-[28px] font-bold leading-snug text-[#7B1620]">
                             {postalActiva.respuesta.saludo}
                           </p>
-                          <p className="font-hand text-[22px] sm:text-2xl leading-[1.45] text-[#2B211B]">
+                          <p className="font-hand text-[22px] sm:text-2xl leading-[1.45] text-[#241A13]">
                             {postalActiva.respuesta.cuerpo}
                           </p>
-                          <p className="font-hand text-[22px] sm:text-2xl leading-[1.45] text-[#2B211B]">
+                          <p className="font-hand text-[22px] sm:text-2xl leading-[1.45] text-[#241A13]">
                             {postalActiva.respuesta.despedida}
                           </p>
-                          <p className="pt-2 font-hand text-2xl sm:text-[30px] font-bold tracking-wide text-[#144D35]">
+                          <p className="pt-2 font-hand text-2xl sm:text-[30px] font-bold tracking-wide text-[#123D2B]">
                             {postalActiva.respuesta.firma}
                           </p>
                         </div>
 
                         {/* Referencia a la carta enviada */}
-                        <div className="mt-6 rounded-lg border border-[#E8DEC8] bg-[#FAF3E8] p-4">
-                          <p className="text-xs font-semibold uppercase tracking-wider text-[#6B5E52] mb-1">
+                        <div className="mt-6 rounded-lg border border-[#C8A45D]/60 bg-[#F3E4C8]/75 p-4">
+                          <p className="text-xs font-semibold uppercase tracking-wider text-[#7A5608] mb-1">
                             Tu carta recibida ({postalActiva.nombre} · {postalActiva.ciudad})
                           </p>
-                          <p className="text-sm italic text-[#3D332B] leading-relaxed">
+                          <p className="text-sm italic text-[#2C221A] leading-relaxed">
                             “{postalActiva.carta}”
                           </p>
                         </div>
@@ -467,16 +467,16 @@ export default function Home() {
                     </article>
                   </div>
                 ) : (
-                  <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[#D4C3AE] bg-[#FAF6EE] py-14 px-6 text-center">
+                  <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[#B88A36]/75 bg-[#F5E8CE]/70 py-14 px-6 text-center">
                     <div className="mb-3 text-4xl" aria-hidden="true">
                       🎄
                     </div>
-                    <h3 className="font-serif text-lg font-bold text-[#1F1A17]">
+                    <h3 className="font-serif text-lg font-bold text-[#1F1712]">
                       Tu postal de Santa aparecerá aquí
                     </h3>
-                    <p className="mt-1.5 max-w-md text-sm text-[#574C43] leading-relaxed">
+                    <p className="mt-1.5 max-w-md text-sm text-[#4D3E32] leading-relaxed">
                       Completa el formulario de la izquierda y presiona{" "}
-                      <strong className="text-[#9E1B24]">Enviar carta al Polo Norte</strong>{" "}
+                      <strong className="text-[#7B1620]">Enviar carta al Polo Norte</strong>{" "}
                       para recibir una respuesta personalizada desde el taller de Santa.
                     </p>
                   </div>
@@ -485,18 +485,18 @@ export default function Home() {
                 /* Pestaña: Cartas recientes */
                 <div>
                   {cargandoRecientes ? (
-                    <p className="py-10 text-center text-sm text-[#574C43]">
+                    <p className="py-10 text-center text-sm text-[#4D3E32]">
                       Cargando correspondencia reciente...
                     </p>
                   ) : cartasRecientes.length === 0 ? (
-                    <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[#D4C3AE] bg-[#FAF6EE] py-12 px-6 text-center">
+                    <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[#B88A36]/75 bg-[#F5E8CE]/70 py-12 px-6 text-center">
                       <div className="mb-3 text-3xl" aria-hidden="true">
                         📬
                       </div>
-                      <h3 className="font-serif text-lg font-bold text-[#1F1A17]">
+                      <h3 className="font-serif text-lg font-bold text-[#1F1712]">
                         El buzón está esperando la primera carta
                       </h3>
-                      <p className="mt-1 text-sm text-[#574C43]">
+                      <p className="mt-1 text-sm text-[#4D3E32]">
                         ¡Anímate a inaugurar el correo navideño escribiendo tu carta!
                       </p>
                     </div>
@@ -505,27 +505,27 @@ export default function Home() {
                       {cartasRecientes.map((item) => (
                         <li
                           key={item.id}
-                          className="rounded-xl border border-[#E5D5C0] bg-[#FAF6EE] p-4 transition-colors hover:border-[#C9B393]"
+                          className="rounded-xl border border-[#C8A45D]/65 bg-[#FFFBF2]/90 p-4 transition-colors hover:border-[#B88A36]"
                         >
                           <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2">
                             <div>
-                              <span className="font-semibold text-[#1F1A17]">
+                              <span className="font-semibold text-[#1F1712]">
                                 {item.nombre}
                               </span>
-                              <span className="mx-1.5 text-[#8C7E70]">·</span>
-                              <span className="text-sm font-medium text-[#144D35]">
+                              <span className="mx-1.5 text-[#7A5608]">·</span>
+                              <span className="text-sm font-medium text-[#123D2B]">
                                 {item.ciudad}
                               </span>
                             </div>
                             <time
                               dateTime={item.creadaEn}
-                              className="text-xs text-[#6B5E52]"
+                              className="text-xs text-[#5C4B3B]"
                             >
                               {formatearFechaHora(item.creadaEn)}
                             </time>
                           </div>
 
-                          <p className="text-sm leading-relaxed text-[#29221D] mb-3">
+                          <p className="text-sm leading-relaxed text-[#241A13] mb-3">
                             “{item.carta}”
                           </p>
 
@@ -535,7 +535,7 @@ export default function Home() {
                               setPostalActiva(item);
                               setPestanaActiva("postal");
                             }}
-                            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#9E1B24] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E1B24] rounded"
+                            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#7B1620] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7B1620] rounded"
                           >
                             <span>Ver postal de Santa</span>
                             <span aria-hidden="true">→</span>

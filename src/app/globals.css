@@ -7,34 +7,48 @@
 }
 
 :root {
-  --fondo-crema: #faf3e8;
-  --papel-postal: #fffdf9;
-  --tinta-oscura: #1f1a17;
-  --rojo-navidad: #9e1b24;
-  --verde-pino: #144d35;
-  --dorado-calido: #b45309;
+  --fondo-papel-antiguo: #efe2c8;
+  --papel-carta: #faf2e1;
+  --papel-carta-secundario: #f3e4c8;
+  --tinta-oscura: #1f1712;
+  --tinta-suave: #4d3e32;
+  --rojo-oscuro: #7b1620;
+  --rojo-oscuro-hover: #5e1018;
+  --verde-pino: #123d2b;
+  --dorado-antiguo: #b88a36;
+  --dorado-texto: #7a5608;
 }
 
 body {
-  background-color: var(--fondo-crema);
+  background-color: var(--fondo-papel-antiguo);
   background-image:
-    radial-gradient(circle at 15% 15%, rgba(158, 27, 36, 0.06), transparent 40%),
-    radial-gradient(circle at 85% 20%, rgba(20, 77, 53, 0.07), transparent 42%),
-    radial-gradient(circle at 50% 90%, rgba(180, 83, 9, 0.05), transparent 45%);
+    radial-gradient(ellipse at 50% 45%, rgba(255, 250, 238, 0.52) 0%, transparent 68%),
+    radial-gradient(circle at 12% 14%, rgba(123, 22, 32, 0.06), transparent 38%),
+    radial-gradient(circle at 88% 18%, rgba(18, 61, 43, 0.07), transparent 40%),
+    radial-gradient(circle at 50% 92%, rgba(154, 112, 42, 0.14), transparent 52%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(120, 86, 42, 0.022) 0px,
+      rgba(120, 86, 42, 0.022) 1px,
+      transparent 1px,
+      transparent 28px
+    ),
+    radial-gradient(ellipse at center, transparent 58%, rgba(112, 78, 36, 0.18) 100%);
   color: var(--tinta-oscura);
   font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
 }
 
 .borde-postal-sombra {
-  filter: drop-shadow(0 6px 14px rgba(31, 26, 23, 0.12))
-    drop-shadow(0 1px 3px rgba(31, 26, 23, 0.08));
+  filter: drop-shadow(0 8px 18px rgba(31, 23, 18, 0.18))
+    drop-shadow(0 2px 4px rgba(120, 86, 42, 0.14));
 }
 
 .borde-postal {
-  background-color: #f6ebd8;
+  background-color: #ead7b4;
   background-image:
-    radial-gradient(circle at 0 0, rgba(158, 27, 36, 0.04) 0%, transparent 55%),
-    radial-gradient(circle at 100% 100%, rgba(20, 77, 53, 0.04) 0%, transparent 55%);
+    radial-gradient(circle at 0 0, rgba(123, 22, 32, 0.07) 0%, transparent 55%),
+    radial-gradient(circle at 100% 100%, rgba(18, 61, 43, 0.08) 0%, transparent 55%),
+    linear-gradient(135deg, rgba(184, 138, 54, 0.14) 0%, transparent 50%, rgba(184, 138, 54, 0.14) 100%);
   mask-image:
     radial-gradient(circle at 9px 0, transparent 5px, #000 5.5px),
     radial-gradient(circle at 9px 100%, transparent 5px, #000 5.5px),
