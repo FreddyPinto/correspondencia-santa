@@ -1,0 +1,34 @@
+import type { Metadata } from "next";
+import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
+import "./globals.css";
+
+const plusJakarta = Plus_Jakarta_Sans({
+  variable: "--font-sans",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+});
+
+const fraunces = Fraunces({
+  variable: "--font-serif",
+  subsets: ["latin"],
+  weight: ["600", "700"],
+});
+
+export const metadata: Metadata = {
+  title: "La Correspondencia de Santa | Buzón del Polo Norte",
+  description:
+    "Escribe tu carta a Santa Claus y recibe una cálida postal navideña desde el taller del Polo Norte.",
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html
+      lang="es"
+      className={`${plusJakarta.variable} ${fraunces.variable} h-full antialiased`}
+    >
+      <body className="min-h-full flex flex-col bg-[#FAF3E8] text-[#1F1A17]">
+        {children}
+      </body>
+    </html>
+  );
+}

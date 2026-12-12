@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+}
+
+:root {
+  --fondo-crema: #faf3e8;
+  --papel-postal: #fffdf9;
+  --tinta-oscura: #1f1a17;
+  --rojo-navidad: #9e1b24;
+  --verde-pino: #144d35;
+  --dorado-calido: #b45309;
+}
+
+body {
+  background-color: var(--fondo-crema);
+  background-image:
+    radial-gradient(circle at 15% 15%, rgba(158, 27, 36, 0.06), transparent 40%),
+    radial-gradient(circle at 85% 20%, rgba(20, 77, 53, 0.07), transparent 42%),
+    radial-gradient(circle at 50% 90%, rgba(180, 83, 9, 0.05), transparent 45%);
+  color: var(--tinta-oscura);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+}
+
+.borde-postal {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #9e1b24 0px,
+    #9e1b24 12px,
+    #fffdf9 12px,
+    #fffdf9 22px,
+    #144d35 22px,
+    #144d35 34px,
+    #fffdf9 34px,
+    #fffdf9 44px
+  );
+}
