@@ -149,7 +149,7 @@ export default function Home() {
   const caracteresRestantes = MAX_CARACTERES - carta.length;
 
   return (
-    <div className="flex-1 flex flex-col">
+    <div className="relative z-10 flex-1 flex flex-col">
       {/* Encabezado festivo */}
       <header className="border-b border-[#E5D5C0] bg-[#FFFDF9]/90 backdrop-blur-sm">
         <div className="mx-auto max-w-6xl px-4 py-5 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">

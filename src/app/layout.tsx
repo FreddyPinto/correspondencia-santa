@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
+import { NieveFondo } from "@/components/NieveFondo";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${plusJakarta.variable} ${fraunces.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-[#FAF3E8] text-[#1F1A17]">
+        <NieveFondo />
         {children}
       </body>
     </html>

@@ -37,3 +37,39 @@ body {
     #fffdf9 44px
   );
 }
+
+.nieve-fondo {
+  contain: layout style paint;
+}
+
+@keyframes caer-nieve {
+  0% {
+    transform: translate3d(0, -8vh, 0);
+  }
+  50% {
+    transform: translate3d(var(--copo-deriva, 14px), 50vh, 0);
+  }
+  100% {
+    transform: translate3d(calc(var(--copo-deriva, 14px) * -0.5), 108vh, 0);
+  }
+}
+
+.copo-nieve {
+  position: absolute;
+  top: 0;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(255, 255, 255, 0.72) 60%,
+    rgba(212, 185, 150, 0.25) 100%
+  );
+  will-change: transform;
+  animation: caer-nieve var(--copo-duracion, 14s) linear var(--copo-retraso, 0s) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nieve-fondo {
+    display: none;
+  }
+}
