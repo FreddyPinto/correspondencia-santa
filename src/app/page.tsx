@@ -1,14 +1,13 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import type { RespuestaSanta } from "@/lib/santa";
 
 interface CartaItem {
   id: string;
   nombre: string;
   ciudad: string;
   carta: string;
-  respuesta: RespuestaSanta;
+  respuesta: string;
   creadaEn: string;
 }
 
@@ -33,6 +32,19 @@ function formatearFechaHora(iso: string): string {
     }).format(new Date(iso));
   } catch {
     return "";
+  }
+}
+
+function formatearFechaPoloNorte(iso: string): string {
+  try {
+    const fecha = new Intl.DateTimeFormat("es-ES", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    }).format(new Date(iso));
+    return `Polo Norte, ${fecha}`;
+  } catch {
+    return "Polo Norte";
   }
 }
 
@@ -123,19 +135,34 @@ export default function Home() {
       });
 
       const data = (await res.json()) as {
+        respuesta?: string;
         carta?: CartaItem;
         error?: string;
       };
 
-      if (!res.ok || !data.carta) {
+      const respuestaTexto =
+        typeof data.respuesta === "string"
+          ? data.respuesta
+          : data.carta?.respuesta;
+
+      if (!res.ok || !respuestaTexto) {
         setErrorFormulario(
           data.error ?? "No pudimos entregar tu carta. Inténtalo de nuevo."
         );
         return;
       }
 
-      setPostalActiva(data.carta);
-      setCartasRecientes((prev) => [data.carta!, ...prev].slice(0, 50));
+      const nuevaPostal: CartaItem = data.carta ?? {
+        id: crypto.randomUUID(),
+        nombre: nombreLimpio,
+        ciudad: ciudadLimpia,
+        carta: cartaLimpia,
+        respuesta: respuestaTexto,
+        creadaEn: new Date().toISOString(),
+      };
+
+      setPostalActiva(nuevaPostal);
+      setCartasRecientes((prev) => [nuevaPostal, ...prev].slice(0, 50));
       setCarta("");
     } catch {
       setErrorFormulario(
@@ -407,7 +434,7 @@ export default function Home() {
                               Correo Aéreo Oficial · Polo Norte
                             </p>
                             <p className="mt-1 text-xs font-medium text-[#7A5608]">
-                              {postalActiva.respuesta.fechaPoloNorte}
+                              {formatearFechaPoloNorte(postalActiva.creadaEn)}
                             </p>
                           </div>
 
@@ -440,17 +467,8 @@ export default function Home() {
 
                         {/* Mensaje manuscrito de Santa */}
                         <div className="space-y-4 text-[#1F1712]">
-                          <p className="font-hand text-2xl sm:text-[28px] font-bold leading-snug text-[#7B1620]">
-                            {postalActiva.respuesta.saludo}
-                          </p>
-                          <p className="font-hand text-[22px] sm:text-2xl leading-[1.45] text-[#241A13]">
-                            {postalActiva.respuesta.cuerpo}
-                          </p>
-                          <p className="font-hand text-[22px] sm:text-2xl leading-[1.45] text-[#241A13]">
-                            {postalActiva.respuesta.despedida}
-                          </p>
-                          <p className="pt-2 font-hand text-2xl sm:text-[30px] font-bold tracking-wide text-[#123D2B]">
-                            {postalActiva.respuesta.firma}
+                          <p className="whitespace-pre-line font-hand text-[22px] sm:text-2xl leading-[1.5] text-[#241A13]">
+                            {postalActiva.respuesta}
                           </p>
                         </div>
 

@@ -1,12 +1,25 @@
+import { GoogleGenAI } from "@google/genai";
 import { connection, NextResponse } from "next/server";
-import { generarRespuesta, type RespuestaSanta } from "@/lib/santa";
+
+const MODEL = "gemini-3.8-flash";
+
+const project = process.env.GOOGLE_CLOUD_PROJECT;
+if (!project) {
+  throw new Error("Falta la variable de entorno GOOGLE_CLOUD_PROJECT.");
+}
+
+const ai = new GoogleGenAI({
+  vertexai: true,
+  project,
+  location: "global",
+});
 
 export interface CartaGuardada {
   id: string;
   nombre: string;
   ciudad: string;
   carta: string;
-  respuesta: RespuestaSanta;
+  respuesta: string;
   creadaEn: string;
 }
 
@@ -84,11 +97,42 @@ export async function POST(request: Request) {
     );
   }
 
-  const respuesta = generarRespuesta({
-    nombre: nombreLimpio,
-    ciudad: ciudadLimpia,
-    carta: cartaLimpia,
-  });
+  let respuesta: string | undefined;
+  try {
+    const prompt = `Eres Santa Claus respondiendo desde tu taller en el Polo Norte.
+Has recibido una carta de ${nombreLimpio}, quien te escribe desde ${ciudadLimpia}.
+
+Carta recibida:
+"${cartaLimpia}"
+
+Escribe una respuesta cálida, mágica, entrañable y festiva en español, dirigida personalmente a ${nombreLimpio} mencionando su ciudad (${ciudadLimpia}) y haciendo referencia a lo que escribió en su carta. Incluye un saludo inicial, el cuerpo de la respuesta, una despedida navideña y tu firma como Santa Claus desde el Polo Norte. No uses formato Markdown.`;
+
+    const result = await ai.models.generateContent({
+      model: MODEL,
+      contents: prompt,
+    });
+
+    respuesta = result.text?.trim();
+  } catch (error) {
+    console.error("Error al generar la respuesta de Santa con Vertex AI:", error);
+    return NextResponse.json(
+      {
+        error:
+          "No se pudo conectar con el taller de Santa en este momento. Inténtalo de nuevo.",
+      },
+      { status: 500 }
+    );
+  }
+
+  if (!respuesta) {
+    return NextResponse.json(
+      {
+        error:
+          "Santa no pudo redactar su respuesta en este momento. Inténtalo de nuevo.",
+      },
+      { status: 502 }
+    );
+  }
 
   const nuevaCarta: CartaGuardada = {
     id: crypto.randomUUID(),
@@ -107,8 +151,8 @@ export async function POST(request: Request) {
 
   return NextResponse.json(
     {
-      carta: nuevaCarta,
       respuesta,
+      carta: nuevaCarta,
     },
     { status: 201 }
   );
