@@ -5,16 +5,22 @@ import { obtenerFirestore } from "@/lib/firestore";
 
 const MODEL = "gemini-3.8-flash";
 
-const project = process.env.GOOGLE_CLOUD_PROJECT;
-if (!project) {
-  throw new Error("Falta la variable de entorno GOOGLE_CLOUD_PROJECT.");
-}
+let clienteGenAI: GoogleGenAI | null = null;
 
-const ai = new GoogleGenAI({
-  vertexai: true,
-  project,
-  location: "global",
-});
+function obtenerClienteGenAI(): GoogleGenAI {
+  if (!clienteGenAI) {
+    const project = process.env.GOOGLE_CLOUD_PROJECT;
+    if (!project) {
+      throw new Error("Falta la variable de entorno GOOGLE_CLOUD_PROJECT.");
+    }
+    clienteGenAI = new GoogleGenAI({
+      vertexai: true,
+      project,
+      location: "global",
+    });
+  }
+  return clienteGenAI;
+}
 
 export interface CartaGuardada {
   id: string;
@@ -91,6 +97,7 @@ Carta recibida:
 
 Escribe una respuesta cálida, mágica, entrañable y festiva en español, dirigida personalmente a ${nombreLimpio} mencionando su ciudad (${ciudadLimpia}) y haciendo referencia a lo que escribió en su carta. Incluye un saludo inicial, el cuerpo de la respuesta, una despedida navideña y tu firma como Santa Claus desde el Polo Norte. No uses formato Markdown.`;
 
+    const ai = obtenerClienteGenAI();
     const result = await ai.models.generateContent({
       model: MODEL,
       contents: prompt,
