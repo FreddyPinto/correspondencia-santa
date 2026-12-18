@@ -29,11 +29,11 @@ El proyecto está pensado como una base limpia, responsiva y lista para producci
 - Contador de caracteres en tiempo real con un límite máximo de **500 caracteres**.
 - **Chips de sugerencias rápidas** que permiten insertar o complementar el texto de la carta con un clic.
 - Validación tanto en cliente como en servidor, con mensajes de error claros y accesibles.
-- Botón **"Enviar carta al Polo Norte"** que muestra el estado de carga *"Los elfos están entregando tu carta..."* mientras se procesa el envío.
+- Botón **"Enviar carta al Polo Norte"** que cambia a *"Enviando al Polo Norte..."* mientras el panel de la postal muestra el estado de carga *"Los elfos están entregando tu carta..."*.
 
 ### Postal de Santa
 - Pestaña **"Postal de Santa"** en el buzón postal navideño (panel derecho).
-- Muestra el campo `respuesta` generado por Santa Claus (renderizado con tipografía manuscrita y saltos de línea conservados) en formato de postal aérea navideña: borde tricolor, sello postal del Polo Norte, matasellos, fecha formateada del Polo Norte y cita de la carta enviada.
+- Muestra el campo `respuesta` generado por Santa Claus (renderizado con tipografía manuscrita y saltos de línea conservados) en formato de postal aérea navideña: borde perforado de papel antiguo (`borde-postal`), sello postal perforado del Polo Norte (`sello-estampilla`), matasellos, fecha formateada del Polo Norte y cita de la carta enviada.
 - Si aún no se ha enviado ninguna carta, presenta un estado vacío que invita a usar el formulario.
 
 ### Cartas recientes
@@ -81,8 +81,11 @@ correspondencia-santa/
    npm install
    ```
 
-2. **Configurar credenciales para Vertex AI (ADC):**
-   El endpoint `POST /api/carta` utiliza `@google/genai` con `vertexai: true` sobre el proyecto `gdp-event-5jxgqp` (ubicación `global`). En local, asegúrate de tener Application Default Credentials activas:
+2. **Configurar proyecto de Google Cloud y credenciales (ADC):**
+   El endpoint `POST /api/carta` utiliza `@google/genai` con `vertexai: true` (ubicación `global`) y el proyecto configurado mediante la variable de entorno `GOOGLE_CLOUD_PROJECT`. Crea un archivo `.env.local` con tu proyecto y asegúrate de tener Application Default Credentials activas en local:
+   ```env
+   GOOGLE_CLOUD_PROJECT=tu-project-id
+   ```
    ```bash
    gcloud auth application-default login
    ```
@@ -117,21 +120,22 @@ gcloud run deploy correspondencia-santa \
   --region us-central1 \
   --platform managed \
   --allow-unauthenticated \
-  --port 8080
+  --port 8080 \
+  --set-env-vars GOOGLE_CLOUD_PROJECT=tu-project-id
 ```
 
 Si prefieres construir y probar la imagen Docker localmente antes de subirla:
 
 ```bash
 docker build -t correspondencia-santa .
-docker run -p 8080:8080 correspondencia-santa
+docker run -p 8080:8080 -e GOOGLE_CLOUD_PROJECT=tu-project-id correspondencia-santa
 ```
 
 ---
 
 ## 7. Decisiones tomadas
 
-- **Respuestas generadas con Gemini en Vertex AI:** El endpoint `POST /api/carta` (`src/app/api/carta/route.ts`) usa el SDK `@google/genai` configurado con `vertexai: true`, `project: "gdp-event-5jxgqp"`, `location: "global"` y la constante `MODEL = "gemini-3.8-flash"`. Recibe `{ nombre, ciudad, carta }` y devuelve `{ respuesta, carta }`, donde `respuesta` es el texto personalizado generado por Santa Claus en español.
+- **Respuestas generadas con Gemini en Vertex AI:** El endpoint `POST /api/carta` (`src/app/api/carta/route.ts`) inicializa de forma perezosa el SDK `@google/genai` (`obtenerClienteGenAI()`) configurado con `vertexai: true`, `project: process.env.GOOGLE_CLOUD_PROJECT`, `location: "global"` y la constante `MODEL = "gemini-3.8-flash"`. Recibe `{ nombre, ciudad, carta }` y devuelve `{ respuesta, carta }`, donde `respuesta` es el texto personalizado generado por Santa Claus en español.
 - **Persistencia en Cloud Firestore con ADC:** `POST /api/carta` guarda cada carta en la colección `cartas` (`nombre`, `ciudad`, `carta`, `respuesta` y `createdAt` con `FieldValue.serverTimestamp()`) mediante `@google-cloud/firestore` solo en el servidor. Si falla la escritura en Firestore, el error se registra en logs (`console.error`) y la respuesta de Santa se devuelve igualmente al usuario.
 - **Listado de cartas recientes en `GET /api/cartas`:** Consulta las 20 cartas más recientes ordenadas por `createdAt` descendente proyectando únicamente `id`, `nombre`, `ciudad`, `respuesta` y `createdAt`, con ejecución dinámica en cada solicitud.
 - **Salida `standalone` en puerto `8080`:** Reduce el tamaño de la imagen Docker final y cumple con el puerto y host (`0.0.0.0`) esperados por Google Cloud Run.
