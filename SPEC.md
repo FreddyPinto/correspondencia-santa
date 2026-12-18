@@ -4,7 +4,7 @@
 
 **La Correspondencia de Santa** es una aplicación web interactiva con temática navideña que permite a cualquier persona escribir una carta a Santa Claus desde su ciudad, recibir de inmediato una respuesta personalizada en formato de postal del Polo Norte y explorar las cartas enviadas recientemente en un buzón compartido.
 
-El proyecto está pensado como una base limpia, responsiva y lista para producción en **Google Cloud Run**, con respuestas generadas en tiempo real mediante **Vertex AI (Gemini)** y preparada para evolucionar hacia almacenamiento persistente.
+El proyecto está pensado como una base limpia, responsiva y lista para producción en **Google Cloud Run**, con respuestas generadas en tiempo real mediante **Vertex AI (Gemini)** y almacenamiento persistente en **Cloud Firestore**.
 
 ---
 
@@ -14,8 +14,9 @@ El proyecto está pensado como una base limpia, responsiva y lista para producci
 - **Lenguaje:** TypeScript `^5`
 - **UI / Estilos:** React `19.3.1` y Tailwind CSS `4.3.3` (`@tailwindcss/turbopack`)
 - **Tipografías:** `Plus Jakarta Sans`, `Fraunces` y `Caveat` vía `next/font/google`
-- **Backend:** Route Handlers de Next.js (`src/app/api/carta/route.ts`)
-- **IA / LLM:** `@google/genai` (`^3.11.0`) con **Vertex AI** (`vertexai: true`, proyecto `gdp-event-5jxgqp`, ubicación `global`, modelo `gemini-3.8-flash`)
+- **Backend:** Route Handlers de Next.js (`src/app/api/carta/route.ts` y `src/app/api/cartas/route.ts`)
+- **Base de datos:** Cloud Firestore (`@google-cloud/firestore` `^9.4.1`) con Application Default Credentials (ADC), colección `cartas`
+- **IA / LLM:** `@google/genai` (`^3.11.0`) con **Vertex AI** (`vertexai: true`, proyecto configurado por `GOOGLE_CLOUD_PROJECT`, ubicación `global`, modelo `gemini-3.8-flash`)
 - **Contenedor / Despliegue:** Docker multi-etapa (`node:20-alpine`) configurado para Google Cloud Run (`0.0.0.0:8080`)
 
 ---
@@ -37,8 +38,8 @@ El proyecto está pensado como una base limpia, responsiva y lista para producci
 
 ### Cartas recientes
 - Pestaña **"Cartas recientes"** con indicador de cantidad de cartas registradas.
-- Consulta `GET /api/carta` al cargar la página y se actualiza inmediatamente al enviar una nueva carta.
-- Lista las cartas más recientes (nombre, ciudad, fecha/hora y contenido) con un botón **"Ver postal de Santa"** para abrir cualquiera de ellas en la vista de postal.
+- Consulta `GET /api/cartas` al cargar la página y al abrir la pestaña, y se actualiza inmediatamente al enviar una nueva carta.
+- Lista las 20 cartas más recientes ordenadas por `createdAt` descendente (`id`, `nombre`, `ciudad`, `respuesta` y `createdAt`) con un botón **"Ver postal de Santa"** para abrir cualquiera de ellas en la vista de postal.
 
 ---
 
@@ -57,14 +58,17 @@ correspondencia-santa/
 └── src/
     ├── app/
     │   ├── api/
-    │   │   └── carta/
-    │   │       └── route.ts    # Endpoints GET y POST /api/carta (Vertex AI + almacén en memoria)
+    │   │   ├── carta/
+    │   │   │   └── route.ts    # Endpoint POST /api/carta (Vertex AI + guardado en Firestore)
+    │   │   └── cartas/
+    │   │       └── route.ts    # Endpoint GET /api/cartas (últimas 20 cartas en Firestore)
     │   ├── globals.css         # Variables de color, fondo y estilos de postal/estampilla
     │   ├── layout.tsx          # Layout raíz (lang="es", fuentes, NieveFondo y metadata)
     │   └── page.tsx            # Interfaz principal en dos paneles
     ├── components/
     │   └── NieveFondo.tsx      # Animación sutil de nieve en el fondo
     └── lib/
+        ├── firestore.ts        # Cliente singleton de Firestore con ADC (solo servidor)
         └── santa.ts            # Plantillas iniciales (legado; actualmente sin uso en runtime)
 ```
 
@@ -128,13 +132,12 @@ docker run -p 8080:8080 correspondencia-santa
 ## 7. Decisiones tomadas
 
 - **Respuestas generadas con Gemini en Vertex AI:** El endpoint `POST /api/carta` (`src/app/api/carta/route.ts`) usa el SDK `@google/genai` configurado con `vertexai: true`, `project: "gdp-event-5jxgqp"`, `location: "global"` y la constante `MODEL = "gemini-3.8-flash"`. Recibe `{ nombre, ciudad, carta }` y devuelve `{ respuesta, carta }`, donde `respuesta` es el texto personalizado generado por Santa Claus en español.
-- **Almacenamiento en memoria del servidor:** Las cartas se guardan en un arreglo sobre `globalThis` en `src/app/api/carta/route.ts` (acotado a las últimas 50 entradas). Es ideal para demostraciones y desarrollo rápido sin base de datos, asumiendo que los datos se reinician si el contenedor se escala a cero o se redespliega.
-- **Ejecución dinámica explícita en `GET /api/carta`:** Al estar `cacheComponents: true` habilitado en Next.js 16, el handler `GET` invoca `await connection()` de `next/server` para garantizar que la lista en memoria se lea en cada solicitud y no quede prerenderizada en build time.
+- **Persistencia en Cloud Firestore con ADC:** `POST /api/carta` guarda cada carta en la colección `cartas` (`nombre`, `ciudad`, `carta`, `respuesta` y `createdAt` con `FieldValue.serverTimestamp()`) mediante `@google-cloud/firestore` solo en el servidor. Si falla la escritura en Firestore, el error se registra en logs (`console.error`) y la respuesta de Santa se devuelve igualmente al usuario.
+- **Listado de cartas recientes en `GET /api/cartas`:** Consulta las 20 cartas más recientes ordenadas por `createdAt` descendente proyectando únicamente `id`, `nombre`, `ciudad`, `respuesta` y `createdAt`, con ejecución dinámica en cada solicitud.
 - **Salida `standalone` en puerto `8080`:** Reduce el tamaño de la imagen Docker final y cumple con el puerto y host (`0.0.0.0`) esperados por Google Cloud Run.
 
 ---
 
 ## 8. Pendientes
 
-- **Guardar las cartas de forma permanente:** Sustituir el almacén en memoria en `src/app/api/carta/route.ts` por una base de datos persistente (como Cloud Firestore, Cloud SQL/PostgreSQL o Supabase) para conservar las cartas entre reinicios y múltiples instancias en Cloud Run.
 - **Limpieza y mejoras opcionales futuras:** Retirar `src/lib/santa.ts` si ya no se necesita como respaldo de plantillas, agregar paginación o filtros en "Cartas recientes", envío de la postal por correo electrónico o descarga como imagen/PDF, y protección contra spam (rate limiting o Turnstile/reCAPTCHA).

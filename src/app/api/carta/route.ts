@@ -1,5 +1,7 @@
+import { FieldValue } from "@google-cloud/firestore";
 import { GoogleGenAI } from "@google/genai";
-import { connection, NextResponse } from "next/server";
+import { NextResponse } from "next/server";
+import { obtenerFirestore } from "@/lib/firestore";
 
 const MODEL = "gemini-3.8-flash";
 
@@ -20,28 +22,10 @@ export interface CartaGuardada {
   ciudad: string;
   carta: string;
   respuesta: string;
-  creadaEn: string;
+  createdAt: string;
 }
 
 const MAX_CARACTERES_CARTA = 500;
-const MAX_CARTAS_EN_MEMORIA = 50;
-
-const globalParaCartas = globalThis as typeof globalThis & {
-  __cartasSanta?: CartaGuardada[];
-};
-
-function obtenerAlmacenCartas(): CartaGuardada[] {
-  if (!globalParaCartas.__cartasSanta) {
-    globalParaCartas.__cartasSanta = [];
-  }
-  return globalParaCartas.__cartasSanta;
-}
-
-export async function GET() {
-  await connection();
-  const cartas = obtenerAlmacenCartas();
-  return NextResponse.json({ cartas }, { status: 200 });
-}
 
 export async function POST(request: Request) {
   let body: unknown;
@@ -134,20 +118,31 @@ Escribe una respuesta cálida, mágica, entrañable y festiva en español, dirig
     );
   }
 
+  let docId: string = crypto.randomUUID();
+  const createdAtIso = new Date().toISOString();
+
+  try {
+    const db = obtenerFirestore();
+    const docRef = await db.collection("cartas").add({
+      nombre: nombreLimpio,
+      ciudad: ciudadLimpia,
+      carta: cartaLimpia,
+      respuesta,
+      createdAt: FieldValue.serverTimestamp(),
+    });
+    docId = docRef.id;
+  } catch (error) {
+    console.error("Error al guardar la carta en Firestore:", error);
+  }
+
   const nuevaCarta: CartaGuardada = {
-    id: crypto.randomUUID(),
+    id: docId,
     nombre: nombreLimpio,
     ciudad: ciudadLimpia,
     carta: cartaLimpia,
     respuesta,
-    creadaEn: new Date().toISOString(),
+    createdAt: createdAtIso,
   };
-
-  const almacen = obtenerAlmacenCartas();
-  almacen.unshift(nuevaCarta);
-  if (almacen.length > MAX_CARTAS_EN_MEMORIA) {
-    almacen.length = MAX_CARTAS_EN_MEMORIA;
-  }
 
   return NextResponse.json(
     {

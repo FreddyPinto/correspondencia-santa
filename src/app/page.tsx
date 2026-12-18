@@ -1,14 +1,14 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
 
 interface CartaItem {
   id: string;
   nombre: string;
   ciudad: string;
-  carta: string;
+  carta?: string;
   respuesta: string;
-  creadaEn: string;
+  createdAt: string;
 }
 
 type PestanaBuzon = "postal" | "recientes";
@@ -61,12 +61,27 @@ export default function Home() {
   const [cartasRecientes, setCartasRecientes] = useState<CartaItem[]>([]);
   const [cargandoRecientes, setCargandoRecientes] = useState(true);
 
+  const cargarCartasRecientes = useCallback(async () => {
+    try {
+      const res = await fetch("/api/cartas", { cache: "no-store" });
+      if (!res.ok) return;
+      const data = (await res.json()) as { cartas?: CartaItem[] };
+      if (Array.isArray(data.cartas)) {
+        setCartasRecientes(data.cartas);
+      }
+    } catch {
+      // Silenciamos errores de red para no bloquear la escritura
+    } finally {
+      setCargandoRecientes(false);
+    }
+  }, []);
+
   useEffect(() => {
     let cancelado = false;
 
-    async function cargarCartas() {
+    async function cargarInicial() {
       try {
-        const res = await fetch("/api/carta", { cache: "no-store" });
+        const res = await fetch("/api/cartas", { cache: "no-store" });
         if (!res.ok) return;
         const data = (await res.json()) as { cartas?: CartaItem[] };
         if (!cancelado && Array.isArray(data.cartas)) {
@@ -81,7 +96,7 @@ export default function Home() {
       }
     }
 
-    void cargarCartas();
+    void cargarInicial();
     return () => {
       cancelado = true;
     };
@@ -158,11 +173,11 @@ export default function Home() {
         ciudad: ciudadLimpia,
         carta: cartaLimpia,
         respuesta: respuestaTexto,
-        creadaEn: new Date().toISOString(),
+        createdAt: new Date().toISOString(),
       };
 
       setPostalActiva(nuevaPostal);
-      setCartasRecientes((prev) => [nuevaPostal, ...prev].slice(0, 50));
+      setCartasRecientes((prev) => [nuevaPostal, ...prev].slice(0, 20));
       setCarta("");
     } catch {
       setErrorFormulario(
@@ -389,7 +404,10 @@ export default function Home() {
                   role="tab"
                   type="button"
                   aria-selected={pestanaActiva === "recientes"}
-                  onClick={() => setPestanaActiva("recientes")}
+                  onClick={() => {
+                    setPestanaActiva("recientes");
+                    void cargarCartasRecientes();
+                  }}
                   className={`inline-flex items-center gap-2 rounded-t-xl px-4 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#123D2B] ${
                     pestanaActiva === "recientes"
                       ? "bg-[#FAF2E1] text-[#123D2B] border-t border-x border-[#C8A45D]/70 -mb-px"
@@ -434,7 +452,7 @@ export default function Home() {
                               Correo Aéreo Oficial · Polo Norte
                             </p>
                             <p className="mt-1 text-xs font-medium text-[#7A5608]">
-                              {formatearFechaPoloNorte(postalActiva.creadaEn)}
+                              {formatearFechaPoloNorte(postalActiva.createdAt)}
                             </p>
                           </div>
 
@@ -473,14 +491,16 @@ export default function Home() {
                         </div>
 
                         {/* Referencia a la carta enviada */}
-                        <div className="mt-6 rounded-lg border border-[#C8A45D]/60 bg-[#F3E4C8]/75 p-4">
-                          <p className="text-xs font-semibold uppercase tracking-wider text-[#7A5608] mb-1">
-                            Tu carta recibida ({postalActiva.nombre} · {postalActiva.ciudad})
-                          </p>
-                          <p className="text-sm italic text-[#2C221A] leading-relaxed">
-                            “{postalActiva.carta}”
-                          </p>
-                        </div>
+                        {postalActiva.carta && (
+                          <div className="mt-6 rounded-lg border border-[#C8A45D]/60 bg-[#F3E4C8]/75 p-4">
+                            <p className="text-xs font-semibold uppercase tracking-wider text-[#7A5608] mb-1">
+                              Tu carta recibida ({postalActiva.nombre} · {postalActiva.ciudad})
+                            </p>
+                            <p className="text-sm italic text-[#2C221A] leading-relaxed">
+                              “{postalActiva.carta}”
+                            </p>
+                          </div>
+                        )}
                       </div>
                     </article>
                   </div>
@@ -536,15 +556,15 @@ export default function Home() {
                               </span>
                             </div>
                             <time
-                              dateTime={item.creadaEn}
+                              dateTime={item.createdAt}
                               className="text-xs text-[#5C4B3B]"
                             >
-                              {formatearFechaHora(item.creadaEn)}
+                              {formatearFechaHora(item.createdAt)}
                             </time>
                           </div>
 
-                          <p className="text-sm leading-relaxed text-[#241A13] mb-3">
-                            “{item.carta}”
+                          <p className="text-sm leading-relaxed text-[#241A13] mb-3 line-clamp-3">
+                            {item.respuesta}
                           </p>
 
                           <button
